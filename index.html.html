@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>INDIE GAME TOUR – XP BOARD</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- خط بكسلي -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #0f223a;
+      --navy-light: #152a45;
+      --navy-softer: #1d314f;
+      --accent-yellow: #ffd43b;
+      --accent-orange: #f06432;
+      --accent-blue: #5c78c9;
+      --card-border: #f0f2f7;
+      --text-main: #ffffff;
+      --text-muted: #c7cede;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+  font-family: "Press Start 2P", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: url("https://img.sanishtech.com/u/7788ea686dde730300269d2e7c9e0a3e.png") center/cover no-repeat fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+
+    .frame {
+      width: 100%;
+      max-width: 1280px;
+      background-color: rgba(15, 34, 58, 0.75); /* Navy مع شفافية بسيطة */
+backdrop-filter: blur(6px);
+
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+      padding: 28px 28px 22px;
+      position: relative;
+      overflow: hidden;
+      .logo-box img.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 2px rgba(0,0,0,0.4));
+}
+
+    }
+
+    /* خلفية زخرفية خفيفة داخل الفريم */
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(225deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 18px;
+    }
+
+    .logo-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.logo-box img.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: drop-shadow(0 0 2px rgba(0,0,0,0.35));
+}
+
+    .title-block {
+      flex: 1;
+      text-align: center;
+    }
+
+    .main-title {
+      font-size: 24px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .side-tags {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-size: 7px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* ===== PATTERN STRIP ===== */
+    .pattern-strip {
+      margin-top: 18px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr) 140px;
+      gap: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .pattern-left,
+    .pattern-right,
+    .pattern-center {
+      height: 70px;
+    }
+
+    .pattern-left {
+      background-image:
+        linear-gradient(45deg, var(--accent-yellow) 25%, transparent 25%, transparent 50%, var(--accent-yellow) 50%, var(--accent-yellow) 75%, transparent 75%, transparent);
+      background-size: 40px 40px;
+      background-color: #ffef99;
+    }
+
+    .pattern-right {
+      background-image:
+        repeating-linear-gradient(
+          120deg,
+          var(--accent-orange),
+          var(--accent-orange) 14px,
+          #ff8b57 14px,
+          #ff8b57 28px
+        );
+      background-color: #ff8b57;
+    }
+
+    .pattern-center {
+      background-color: #f7f9fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      letter-spacing: 1px;
+      color: var(--accent-blue);
+    }
+
+    /* ===== CONTENT ===== */
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr);
+      gap: 20px;
+    }
+
+    .card {
+      border-radius: 14px;
+      padding: 18px 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    /* Players Card */
+    .card-players {
+      background-color: var(--navy-light);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .card-players::before {
+      background-image:
+        linear-gradient(90deg, rgba(255, 212, 59, 0.1), transparent 60%);
+    }
+
+    /* Faculty Card */
+    .card-faculty {
+      background-color: var(--navy-softer);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card-title {
+      font-size: 14px;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-transform: uppercase;
+      color: var(--accent-yellow);
+    }
+
+    .card-title small {
+      font-size: 7px;
+      color: var(--text-muted);
+      text-transform: none;
+    }
+
+    .list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background-color: rgba(2, 9, 25, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .player-name {
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-right: 12px;
+    }
+
+    .player-xp {
+      font-size: 14px;
+      color: var(--accent-yellow);
+      white-space: nowrap;
+    }
+
+    .faculty-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .faculty-item {
+      font-size: 13px;
+      color: var(--text-main);
+      padding-left: 10px;
+      position: relative;
+    }
+
+    .faculty-item::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-yellow);
+      font-size: 9px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 18px;
+      font-size: 7px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.45);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="frame">
+    <div class="inner">
+
+      <!-- HEADER -->
+      <header class="header">
+        <div class="logo-box">
+        <img src="https://img.sanishtech.com/u/040d5daa5a3af5cf2f878eea0790444f.png" alt="logo" class="logo-img">
+        </div>
+
+        <div class="title-block">
+          <div class="main-title">INDIE GAME TOUR – XP BOARD</div>
+          <div class="subtitle">معرض المطورين المستقلين • لوحة نقاط التفاعل</div>
+        </div>
+        <div class="side-tags">
+          <span>PROGRAMMING CLUB</span>
+          <span>GAME DEV COMMITTEE</span>
+        </div>
+      </header>
+
+      <!-- PATTERN STRIP -->
+      <div class="pattern-strip">
+        <div class="pattern-left"></div>
+        <div class="pattern-center">INDIE GAME TOUR</div>
+        <div class="pattern-right"></div>
+      </div>
+
+      <!-- CONTENT -->
+      <main class="content">
+
+        <!-- Players -->
+        <section class="card card-players">
+          <div class="card-title">
+            <span>Players XP</span>
+            <small>أعلى المشاركين تفاعلاً</small>
+          </div>
+          <ul class="list" id="players-list"></ul>
+        </section>
+
+        <!-- Faculty -->
+        <section class="card card-faculty">
+          <div class="card-title">
+            <span>Guest Legends</span>
+          </div>
+          <ul class="faculty-list" id="faculty-list"></ul>
+        </section>
+
+      </main>
+
+      <!-- FOOTER -->
+      <div class="footer">
+        Presented by Programming Club – IAU 
+        • Game Development Committee
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  /* 🎮 روابط API الجديدة */
+  const PLAYERS_URL = "https://opensheet.elk.sh/1hy3-mXQV-2MIZhtXnDsTXwrcTBZRX6VdFm6qWpdYjPI/Sheet1";
+  const FACULTY_URL = "https://opensheet.elk.sh/1hy3-mXQV-2MIZhtXnDsTXwrcTBZRX6VdFm6qWpdYjPI/Faculty";
+
+  /* 🧑‍🎮 جلب الطلاب */
+  fetch(PLAYERS_URL)
+    .then(r => r.json())
+    .then(data => {
+      const players = data
+        .map(r => ({ name: r.Name, xp: parseInt(r.XP) || 0 }))
+        .sort((a, b) => b.xp - a.xp)
+        .slice(0, 5);
+
+      const list = document.getElementById("players-list");
+      list.innerHTML = "";
+
+      players.forEach(p => {
+        const li = document.createElement("li");
+        li.className = "player-row";
+        li.innerHTML = `<span class="player-name">${p.name}</span><span class="player-xp">${p.xp} XP</span>`;
+        list.appendChild(li);
+      });
+    });
+
+  /* 🎓 جلب هيئة التدريس */
+  fetch(FACULTY_URL)
+    .then(r => r.json())
+    .then(data => {
+      const list = document.getElementById("faculty-list");
+      list.innerHTML = "";
+
+      data
+        .filter(r => r.Name && r.Name.trim() !== "")
+        .forEach(r => {
+          const li = document.createElement("li");
+          li.className = "faculty-item";
+          li.textContent = r.Name;
+          list.appendChild(li);
+        });
+    });
+</script>
+
+</body>
+</html>
